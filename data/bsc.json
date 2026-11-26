@@ -150,7 +150,7 @@
         "symbol": "BTCB",
         "decimals": 18,
         "logoURI": "https://coin-images.coingecko.com/coins/images/14108/thumb/Binance-bitcoin.png?1696513829",
-        "marketCap": null
+        "marketCap": 0
     },
     {
         "chainId": 56,
@@ -159,6 +159,6 @@
         "symbol": "TRX",
         "decimals": 6,
         "logoURI": "https://coin-images.coingecko.com/coins/images/15468/thumb/NxLfA-LK_400x400.png?1696515114",
-        "marketCap": null
+        "marketCap": 0
     }
 ]
