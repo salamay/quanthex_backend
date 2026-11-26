@@ -13,6 +13,8 @@ import { ReferralDto } from './dtos/referral_dto';
 import { ReferralEntityMapper } from 'src/utils/mapper/referral_entity_maper';
 import { ProfileMapper } from './mapper/profile_mapper';
 import { REFERRAL_DEPTH_DIRECT, REFERRAL_DEPTH_INDIRECT } from 'src/constants/my_constants';
+import { join } from 'path/win32';
+import { readFile } from 'fs/promises';
 
 @Injectable()
 export class UsersService {
@@ -108,5 +110,24 @@ export class UsersService {
             this.logger.error(`Error checking referrals for user ${uid} with referral code ${referralCode}:`, err);
             throw new UnprocessableEntityException('An error occurred while checking referrals');
         }
+    }
+
+    async getAssets(): Promise<any> {
+        // Implementation for fetching user assets
+        const ethPath = "data/eth.json";
+        const polPath = "data/pol.json";
+        const bscPath = "data/bsc.json";
+        const ethContent = await readFile(ethPath, 'utf-8');
+        const polContent = await readFile(polPath, 'utf-8');
+        const bscContent = await readFile(bscPath, 'utf-8');
+        const ethAssets = JSON.parse(ethContent);
+        const polAssets = JSON.parse(polContent);
+        const bscAssets = JSON.parse(bscContent);
+        return {
+            "1": ethAssets,
+            "137": polAssets,
+            "56": bscAssets
+        };
+
     }
 }

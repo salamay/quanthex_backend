@@ -31,6 +31,14 @@ export class UsersController {
   //   return await this.userService.getDirectReferrals(uid);
   // }
 
-
+  @Get('assets')
+  async getAssets(@Request() req): Promise<any> {
+    const uid = req.user?.uid;
+    console.log('Fetching assets for user:', uid);
+    if (!uid) {
+      throw new UnauthorizedException('Missing user id on request');
+    }
+    return await this.userService.getAssets();
+  }
 
 }
