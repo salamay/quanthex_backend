@@ -3,7 +3,7 @@
         "chainId": 56,
         "address": "0x55d398326f99059ff775485246999027b3197955",
         "name": "Binance Bridged USDT (BNB Smart Chain)",
-        "symbol": "BSC-USD",
+        "symbol": "USDT",
         "decimals": 18,
         "logoURI": "https://coin-images.coingecko.com/coins/images/35021/thumb/USDT.png?1707233575",
         "marketCap": 9176335442
